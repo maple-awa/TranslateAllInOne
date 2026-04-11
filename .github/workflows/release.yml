@@ -56,7 +56,7 @@ jobs:
             archive_name: TranslateAllInOne-aarch64-pc-windows-msvc
             binary_name: TranslateAllInOne.exe
             use_cross: false
-          - os: macos-13
+          - os: macos-latest
             target: x86_64-apple-darwin
             archive_name: TranslateAllInOne-x86_64-apple-darwin
             binary_name: TranslateAllInOne
