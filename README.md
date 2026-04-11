@@ -166,3 +166,4 @@ register_providers!(registry, MockProvider, NiuTransProvider::default(), FooProv
 
 - `mock`
 - `niutrans`
+- `aezhushou`

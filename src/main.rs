@@ -1,6 +1,7 @@
 use tokio::net::TcpListener;
 
 use translate_all_in_one::http::build_router;
+use translate_all_in_one::provider::aezhushou::AezhushouProvider;
 use translate_all_in_one::provider::mock::MockProvider;
 use translate_all_in_one::provider::niutrans::NiuTransProvider;
 use translate_all_in_one::{ProviderRegistry, TranslationService, register_providers};
@@ -8,7 +9,12 @@ use translate_all_in_one::{ProviderRegistry, TranslationService, register_provid
 #[tokio::main]
 async fn main() {
     let mut registry = ProviderRegistry::new();
-    register_providers!(registry, MockProvider, NiuTransProvider::default());
+    register_providers!(
+        registry,
+        MockProvider,
+        NiuTransProvider::default(),
+        AezhushouProvider::default()
+    );
 
     let service = TranslationService::new(registry);
     let app = build_router(service);
