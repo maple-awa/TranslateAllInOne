@@ -458,10 +458,10 @@ fn extract_translation_text(value: &Value) -> Option<String> {
         }
 
         for key in NESTED_KEYS {
-            if let Some(nested) = object.get(*key) {
-                if let Some(text) = extract_translation_text(nested) {
-                    return Some(text);
-                }
+            if let Some(nested) = object.get(*key)
+                && let Some(text) = extract_translation_text(nested)
+            {
+                return Some(text);
             }
         }
     }
