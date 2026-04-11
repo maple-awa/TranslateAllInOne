@@ -1,6 +1,7 @@
 pub mod error;
 pub mod http;
 pub mod language;
+pub mod logging;
 pub mod model;
 pub mod provider;
 pub mod registry;
