@@ -1,6 +1,7 @@
 pub mod aezhushou;
 pub mod mock;
 pub mod niutrans;
+pub mod youdao;
 
 use crate::error::{TranslateError, TranslateResult};
 use crate::language::Language;

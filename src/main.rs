@@ -6,6 +6,7 @@ use translate_all_in_one::logging::init_logging;
 use translate_all_in_one::provider::aezhushou::AezhushouProvider;
 use translate_all_in_one::provider::mock::MockProvider;
 use translate_all_in_one::provider::niutrans::NiuTransProvider;
+use translate_all_in_one::provider::youdao::YoudaoProvider;
 use translate_all_in_one::{ProviderRegistry, TranslationService, register_providers};
 
 #[tokio::main]
@@ -17,7 +18,8 @@ async fn main() {
         registry,
         MockProvider,
         NiuTransProvider::default(),
-        AezhushouProvider::default()
+        AezhushouProvider::default(),
+        YoudaoProvider::default()
     );
 
     let service = TranslationService::new(registry);
