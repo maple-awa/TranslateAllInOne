@@ -18,3 +18,15 @@ serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.149"
 thiserror = "2.0.17"
 tokio = { version = "1.47.1", features = ["macros", "rt-multi-thread"] }
+
+[profile.release]
+# 启用 LTO ，大幅减小体积并提升性能
+lto = "fat"
+# 最小体积
+opt-level = "z"
+# strip 调试符号
+strip = "symbols"
+# 移除 panic 字符串（减小错误信息体积）
+# panic = "abort"
+# 不生成调试信息
+# debug = false
