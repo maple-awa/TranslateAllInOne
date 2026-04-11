@@ -196,9 +196,7 @@ impl TranslationProvider for YoudaoProvider {
         Ok(TranslationResponse {
             provider: self.name().to_string(),
             translated_text: parsed.translated_text,
-            detected_source_lang: parsed
-                .detected_source_lang
-                .or(fallback_detected_source),
+            detected_source_lang: parsed.detected_source_lang.or(fallback_detected_source),
             target_lang: request.target_lang.as_str().to_string(),
         })
     }
@@ -350,7 +348,10 @@ mod tests {
         fields.insert("network", "wifi".to_string());
         fields.insert("product", "webfanyi".to_string());
         fields.insert("screen", "1".to_string());
-        fields.insert("signSecretKey", "BdCYRtHAJxO7yNm9RHwU2JiFISIk62Ts".to_string());
+        fields.insert(
+            "signSecretKey",
+            "BdCYRtHAJxO7yNm9RHwU2JiFISIk62Ts".to_string(),
+        );
         fields.insert("source", "webmain".to_string());
         fields.insert("to", "zh-CHS".to_string());
         fields.insert("token", "34c9e63490044c03bd5426e7a96f04cc".to_string());
