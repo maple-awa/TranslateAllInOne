@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.3.0](https://github.com/maple-awa/TranslateAllInOne/compare/v0.2.0...v0.3.0) (2026-04-11)
+
+
+### Features
+
+* logger ([4f38d0e](https://github.com/maple-awa/TranslateAllInOne/commit/4f38d0e8f8e45b90bd0568361932737cfbde3bb8))
+* 添加有道翻译 ([4b3ab6f](https://github.com/maple-awa/TranslateAllInOne/commit/4b3ab6f6f01d5fae272fcc4460971d59fa7d3942))
+
+
+### Bug Fixes
+
+* 工作流爆炸 ([f80fe12](https://github.com/maple-awa/TranslateAllInOne/commit/f80fe12a6fa787d0a0ada9f9b03c3805d558bb5a))
+
 ## [0.2.0](https://github.com/maple-awa/TranslateAllInOne/compare/v0.1.0...v0.2.0) (2026-04-11)
 
 
