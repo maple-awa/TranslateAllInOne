@@ -1,0 +1,29 @@
+use tokio::net::TcpListener;
+
+use translate_all_in_one::http::build_router;
+use translate_all_in_one::provider::mock::MockProvider;
+use translate_all_in_one::provider::niutrans::NiuTransProvider;
+use translate_all_in_one::{ProviderRegistry, TranslationService, register_providers};
+
+#[tokio::main]
+async fn main() {
+    let mut registry = ProviderRegistry::new();
+    register_providers!(registry, MockProvider, NiuTransProvider::default());
+
+    let service = TranslationService::new(registry);
+    let app = build_router(service);
+    let address = "0.0.0.0:3000";
+    let listener = TcpListener::bind(address)
+        .await
+        .expect("failed to bind HTTP server");
+
+    println!("translate aggregator listening on http://{address}");
+    println!("GET  /health");
+    println!("GET  /providers");
+    println!("POST /translate");
+    println!("POST /translate/all");
+
+    axum::serve(listener, app)
+        .await
+        .expect("failed to run HTTP server");
+}
